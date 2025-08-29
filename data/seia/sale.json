@@ -1,0 +1,794 @@
+[
+  {
+    "id": 200,
+    "name": "SO0200",
+    "date_order": "2025-06-30",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 2200.0,
+        "price_subtotal": 4400.0
+      },
+      {
+        "product_id": {
+          "id": 503,
+          "name": "HP LaserJet Printer"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 400.0,
+        "price_subtotal": 400.0
+      },
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 20.0,
+        "price_subtotal": 20.0
+      }
+    ],
+    "amount_untaxed": 4820.0,
+    "amount_tax": 482.0,
+    "amount_total": 5302.0,
+    "state": "sale"
+  },
+  {
+    "id": 201,
+    "name": "SO0201",
+    "date_order": "2025-06-30",
+    "partner_id": {
+      "id": 303,
+      "name": "PT (Persero) Tbk Bandung"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 1500.0,
+        "price_subtotal": 3000.0
+      },
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 2200.0,
+        "price_subtotal": 6600.0
+      }
+    ],
+    "amount_untaxed": 9600.0,
+    "amount_tax": 960.0,
+    "amount_total": 10560.0,
+    "state": "sale"
+  },
+  {
+    "id": 202,
+    "name": "SO0202",
+    "date_order": "2025-07-01",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 4,
+        "price_unit": 120.0,
+        "price_subtotal": 480.0
+      },
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 20.0,
+        "price_subtotal": 60.0
+      }
+    ],
+    "amount_untaxed": 540.0,
+    "amount_tax": 54.0,
+    "amount_total": 594.0,
+    "state": "sale"
+  },
+  {
+    "id": 203,
+    "name": "SO0203",
+    "date_order": "2025-07-03",
+    "partner_id": {
+      "id": 301,
+      "name": "PT Tbk Jayapura"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 2200.0,
+        "price_subtotal": 11000.0
+      },
+      {
+        "product_id": {
+          "id": 503,
+          "name": "HP LaserJet Printer"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 400.0,
+        "price_subtotal": 2000.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 120.0,
+        "price_subtotal": 600.0
+      }
+    ],
+    "amount_untaxed": 13600.0,
+    "amount_tax": 1360.0,
+    "amount_total": 14960.0,
+    "state": "sale"
+  },
+  {
+    "id": 204,
+    "name": "SO0204",
+    "date_order": "2025-07-04",
+    "partner_id": {
+      "id": 302,
+      "name": "PT (Persero) Tbk Tangerang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 20.0,
+        "price_subtotal": 100.0
+      }
+    ],
+    "amount_untaxed": 100.0,
+    "amount_tax": 10.0,
+    "amount_total": 110.0,
+    "state": "sale"
+  },
+  {
+    "id": 205,
+    "name": "SO0205",
+    "date_order": "2025-07-06",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 1500.0,
+        "price_subtotal": 3000.0
+      }
+    ],
+    "amount_untaxed": 3000.0,
+    "amount_tax": 300.0,
+    "amount_total": 3300.0,
+    "state": "sale"
+  },
+  {
+    "id": 206,
+    "name": "SO0206",
+    "date_order": "2025-07-06",
+    "partner_id": {
+      "id": 301,
+      "name": "PT Tbk Jayapura"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 120.0,
+        "price_subtotal": 600.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 4,
+        "price_unit": 1500.0,
+        "price_subtotal": 6000.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 120.0,
+        "price_subtotal": 600.0
+      }
+    ],
+    "amount_untaxed": 7200.0,
+    "amount_tax": 720.0,
+    "amount_total": 7920.0,
+    "state": "sale"
+  },
+  {
+    "id": 207,
+    "name": "SO0207",
+    "date_order": "2025-07-07",
+    "partner_id": {
+      "id": 304,
+      "name": "PT (Persero) Tbk Jambi"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 2200.0,
+        "price_subtotal": 2200.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 1500.0,
+        "price_subtotal": 7500.0
+      }
+    ],
+    "amount_untaxed": 9700.0,
+    "amount_tax": 970.0,
+    "amount_total": 10670.0,
+    "state": "sale"
+  },
+  {
+    "id": 208,
+    "name": "SO0208",
+    "date_order": "2025-07-08",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 1500.0,
+        "price_subtotal": 4500.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 120.0,
+        "price_subtotal": 240.0
+      }
+    ],
+    "amount_untaxed": 4740.0,
+    "amount_tax": 474.0,
+    "amount_total": 5214.0,
+    "state": "sale"
+  },
+  {
+    "id": 209,
+    "name": "SO0209",
+    "date_order": "2025-07-10",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 503,
+          "name": "HP LaserJet Printer"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 400.0,
+        "price_subtotal": 2000.0
+      },
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 20.0,
+        "price_subtotal": 100.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 1500.0,
+        "price_subtotal": 4500.0
+      }
+    ],
+    "amount_untaxed": 6600.0,
+    "amount_tax": 660.0,
+    "amount_total": 7260.0,
+    "state": "sale"
+  },
+  {
+    "id": 210,
+    "name": "SO0210",
+    "date_order": "2025-07-09",
+    "partner_id": {
+      "id": 304,
+      "name": "PT (Persero) Tbk Jambi"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 20.0,
+        "price_subtotal": 40.0
+      },
+      {
+        "product_id": {
+          "id": 503,
+          "name": "HP LaserJet Printer"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 400.0,
+        "price_subtotal": 800.0
+      },
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 2200.0,
+        "price_subtotal": 11000.0
+      }
+    ],
+    "amount_untaxed": 11840.0,
+    "amount_tax": 1184.0,
+    "amount_total": 13024.0,
+    "state": "sale"
+  },
+  {
+    "id": 211,
+    "name": "SO0211",
+    "date_order": "2025-07-11",
+    "partner_id": {
+      "id": 304,
+      "name": "PT (Persero) Tbk Jambi"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 120.0,
+        "price_subtotal": 120.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 1500.0,
+        "price_subtotal": 4500.0
+      }
+    ],
+    "amount_untaxed": 4620.0,
+    "amount_tax": 462.0,
+    "amount_total": 5082.0,
+    "state": "sale"
+  },
+  {
+    "id": 212,
+    "name": "SO0212",
+    "date_order": "2025-07-11",
+    "partner_id": {
+      "id": 301,
+      "name": "PT Tbk Jayapura"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 20.0,
+        "price_subtotal": 100.0
+      }
+    ],
+    "amount_untaxed": 100.0,
+    "amount_tax": 10.0,
+    "amount_total": 110.0,
+    "state": "sale"
+  },
+  {
+    "id": 213,
+    "name": "SO0213",
+    "date_order": "2025-07-14",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 120.0,
+        "price_subtotal": 120.0
+      },
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 2200.0,
+        "price_subtotal": 4400.0
+      },
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 4,
+        "price_unit": 20.0,
+        "price_subtotal": 80.0
+      }
+    ],
+    "amount_untaxed": 4600.0,
+    "amount_tax": 460.0,
+    "amount_total": 5060.0,
+    "state": "sale"
+  },
+  {
+    "id": 214,
+    "name": "SO0214",
+    "date_order": "2025-07-15",
+    "partner_id": {
+      "id": 301,
+      "name": "PT Tbk Jayapura"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 2200.0,
+        "price_subtotal": 11000.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 120.0,
+        "price_subtotal": 240.0
+      }
+    ],
+    "amount_untaxed": 11240.0,
+    "amount_tax": 1124.0,
+    "amount_total": 12364.0,
+    "state": "sale"
+  },
+  {
+    "id": 215,
+    "name": "SO0215",
+    "date_order": "2025-07-15",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 20.0,
+        "price_subtotal": 60.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 120.0,
+        "price_subtotal": 360.0
+      },
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 120.0,
+        "price_subtotal": 600.0
+      }
+    ],
+    "amount_untaxed": 1020.0,
+    "amount_tax": 102.0,
+    "amount_total": 1122.0,
+    "state": "sale"
+  },
+  {
+    "id": 216,
+    "name": "SO0216",
+    "date_order": "2025-07-16",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 20.0,
+        "price_subtotal": 20.0
+      }
+    ],
+    "amount_untaxed": 20.0,
+    "amount_tax": 2.0,
+    "amount_total": 22.0,
+    "state": "sale"
+  },
+  {
+    "id": 217,
+    "name": "SO0217",
+    "date_order": "2025-07-18",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 2200.0,
+        "price_subtotal": 4400.0
+      },
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 2200.0,
+        "price_subtotal": 4400.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 1500.0,
+        "price_subtotal": 1500.0
+      }
+    ],
+    "amount_untaxed": 10300.0,
+    "amount_tax": 1030.0,
+    "amount_total": 11330.0,
+    "state": "sale"
+  },
+  {
+    "id": 218,
+    "name": "SO0218",
+    "date_order": "2025-07-17",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 20.0,
+        "price_subtotal": 20.0
+      }
+    ],
+    "amount_untaxed": 20.0,
+    "amount_tax": 2.0,
+    "amount_total": 22.0,
+    "state": "sale"
+  },
+  {
+    "id": 219,
+    "name": "SO0219",
+    "date_order": "2025-07-19",
+    "partner_id": {
+      "id": 302,
+      "name": "PT (Persero) Tbk Tangerang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 505,
+          "name": "MacBook Pro 14"
+        },
+        "product_uom_qty": 2,
+        "price_unit": 2200.0,
+        "price_subtotal": 4400.0
+      }
+    ],
+    "amount_untaxed": 4400.0,
+    "amount_tax": 440.0,
+    "amount_total": 4840.0,
+    "state": "sale"
+  },
+  {
+    "id": 220,
+    "name": "SO0220",
+    "date_order": "2025-07-21",
+    "partner_id": {
+      "id": 305,
+      "name": "PT (Persero) Tbk Sabang"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 20.0,
+        "price_subtotal": 100.0
+      },
+      {
+        "product_id": {
+          "id": 502,
+          "name": "Wireless Mouse"
+        },
+        "product_uom_qty": 5,
+        "price_unit": 20.0,
+        "price_subtotal": 100.0
+      }
+    ],
+    "amount_untaxed": 200.0,
+    "amount_tax": 20.0,
+    "amount_total": 220.0,
+    "state": "sale"
+  },
+  {
+    "id": 221,
+    "name": "SO0221",
+    "date_order": "2025-07-20",
+    "partner_id": {
+      "id": 303,
+      "name": "PT (Persero) Tbk Bandung"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 4,
+        "price_unit": 120.0,
+        "price_subtotal": 480.0
+      }
+    ],
+    "amount_untaxed": 480.0,
+    "amount_tax": 48.0,
+    "amount_total": 528.0,
+    "state": "sale"
+  },
+  {
+    "id": 222,
+    "name": "SO0222",
+    "date_order": "2025-07-22",
+    "partner_id": {
+      "id": 300,
+      "name": "PT (Persero) Tbk Ternate"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 504,
+          "name": "Office Chair Ergonomic"
+        },
+        "product_uom_qty": 3,
+        "price_unit": 120.0,
+        "price_subtotal": 360.0
+      }
+    ],
+    "amount_untaxed": 360.0,
+    "amount_tax": 36.0,
+    "amount_total": 396.0,
+    "state": "sale"
+  },
+  {
+    "id": 223,
+    "name": "SO0223",
+    "date_order": "2025-07-24",
+    "partner_id": {
+      "id": 303,
+      "name": "PT (Persero) Tbk Bandung"
+    },
+    "order_line": [
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 1,
+        "price_unit": 1500.0,
+        "price_subtotal": 1500.0
+      },
+      {
+        "product_id": {
+          "id": 501,
+          "name": "Laptop Dell XPS 15"
+        },
+        "product_uom_qty": 4,
+        "price_unit": 1500.0,
+        "price_subtotal": 6000.0
+      }
+    ],
+    "amount_untaxed": 7500.0,
+    "amount_tax": 750.0,
+    "amount_total": 8250.0,
+    "state": "sale"
+  }
+]

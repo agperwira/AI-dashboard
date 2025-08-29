@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 # --- Proteksi login ---
 if "logged_in" not in st.session_state or not st.session_state.logged_in:
-    st.error("⚠️ Kamu harus login dulu untuk mengakses halaman ini.")
+    st.error("⚠️ you must login first to access this page.")
     st.stop()
 
 if "selected_module" not in st.session_state:
@@ -59,7 +59,7 @@ footer { visibility: hidden; }
 """, unsafe_allow_html=True)
 
 # --- Back to dashboard ---
-if st.button("⬅️ Kembali ke Dashboard", key="back_btn"):
+if st.button("⬅️ Back to Dashboard", key="back_btn"):
     st.switch_page("main.py")
 
 # --- Header ---
@@ -69,9 +69,9 @@ st.markdown('<div class="header">FisTx</div>', unsafe_allow_html=True)
 modules = ["CRM", "Sales", "Inventory", "Purchase", "Finance",
            "Payment", "Credit", "HR", "GA"]
 
-st.subheader("Pilih Modul")
+st.subheader("Select Module")
 selected_module = st.selectbox(
-    "Pilih salah satu modul:",
+    "Select one module:",
     modules,
     index=modules.index(st.session_state.selected_module)
 )
@@ -114,28 +114,28 @@ with col1:
                     }
                     for so in sales_data
                 ])
-                
-                visual_options = ["Data Sales", "Performa Sales", "Tren Penjualan", "Distribusi Status Order"]
-                selected_visual = st.selectbox("Pilih tampilan visualisasi:", visual_options)
-                
-                if selected_visual == "Data Sales":
+
+                visual_options = ["Sales Data", "Sales Performance", "Sales Trend", "Distribusi Status Order"]
+                selected_visual = st.selectbox("Select Visualization", visual_options)
+
+                if selected_visual == "Sales Data":
                     st.dataframe(df_sales, use_container_width=True)
-                elif selected_visual == "Performa Sales":
+                elif selected_visual == "Sales Performance":
                     sales_by_person = df_sales.groupby("Salesperson")["Amount"].sum()
                     fig1, ax1 = plt.subplots()
                     sales_by_person.plot(kind="bar", ax=ax1)
                     ax1.set_ylabel("Total Amount")
                     ax1.set_xlabel("Salesperson")
-                    ax1.set_title("Performa Sales")
+                    ax1.set_title("Sales Performance")
                     st.pyplot(fig1)
-                elif selected_visual == "Tren Penjualan":
+                elif selected_visual == "Sales Trend":
                     df_sales["Date"] = pd.to_datetime(df_sales["Date"], errors="coerce")
                     sales_by_date = df_sales.groupby("Date")["Amount"].sum()
                     fig2, ax2 = plt.subplots()
                     sales_by_date.plot(kind="line", marker="o", ax=ax2)
                     ax2.set_ylabel("Total Amount")
                     ax2.set_xlabel("Date")
-                    ax2.set_title("Tren Penjualan")
+                    ax2.set_title("Sales Trend")
                     st.pyplot(fig2)
                 elif selected_visual == "Distribusi Status Order":
                     status_count = df_sales["Status"].value_counts()
@@ -144,45 +144,45 @@ with col1:
                     ax3.set_title("Distribusi Status Order")
                     st.pyplot(fig3)
             except Exception as e:
-                st.error(f"⚠️ Gagal load data Sales: {e}")
+                st.error(f"⚠️ Failed to load Sales data: {e}")
         else:
-            st.error(f"❌ File {file_path} tidak ditemukan")
-    
+            st.error(f"❌ File {file_path} cannot be recognized")
+
     # CRM
     elif st.session_state.selected_module == "CRM":
-        st.subheader("ini adalah visualisasi CRM")
+        st.subheader("This is the CRM visualization")
     # INVENTORY
     elif st.session_state.selected_module == "Inventory":
-        st.subheader("ini adalah visualisasi Inventory")
+        st.subheader("This is the Inventory visualization")
     # PURCHASE
     elif st.session_state.selected_module == "Purchase":
-        st.subheader("ini adalah visualisasi Purchase")
+        st.subheader("This is the Purchase visualization")
     # FINANCE
     elif st.session_state.selected_module == "Finance":
-        st.subheader("ini adalah visualisasi Finance")
+        st.subheader("This is the Finance visualization")
     # PAYMENT
     elif st.session_state.selected_module == "Payment":
-        st.subheader("ini adalah visualisasi Payment")
+        st.subheader("This is the Payment visualization")
     # CREDIT
     elif st.session_state.selected_module == "Credit":
-        st.subheader("ini adalah visualisasi Credit")
+        st.subheader("This is the Credit visualization")
     # HR
     elif st.session_state.selected_module == "HR":
-        st.subheader("ini adalah visualisasi HR")
+        st.subheader("This is the HR visualization")
     # GA
     elif st.session_state.selected_module == "GA":
-        st.subheader("ini adalah visualisasi GA")
+        st.subheader("This is the GA visualization")
 
     else:
         for content in module_contents.get(
             st.session_state.selected_module,
-            [f"📄 Konten {st.session_state.selected_module} belum tersedia"]
+            [f"📄 Content for {st.session_state.selected_module} is not available yet"]
         ):
             st.info(content)
 
     st.write("")
-    if st.button("🚀 Jalankan AI", use_container_width=True):
-        st.success(f"AI running untuk modul {st.session_state.selected_module}...")
+    if st.button("🚀 Run AI", use_container_width=True):
+        st.success(f"AI running for module {st.session_state.selected_module}...")
 
 with col2:
     st.subheader("AI Suggestion")

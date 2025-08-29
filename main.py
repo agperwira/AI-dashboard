@@ -61,7 +61,7 @@ if "username" not in st.session_state:
 st.markdown('<div class="header">Dashboard</div>', unsafe_allow_html=True)
 
 if not st.session_state.logged_in:
-    st.subheader("🔑 Login terlebih dahulu")
+    st.subheader("🔑 Please Login First")
     with st.form("login_form"):
         username = st.text_input("Username")
         password = st.text_input("Password", type="password")
@@ -70,18 +70,18 @@ if not st.session_state.logged_in:
             if username == "admin" and password == "123":
                 st.session_state.logged_in = True
                 st.session_state.username = username
-                st.success("Login berhasil ✅")
+                st.success("Login successful ✅")
                 st.rerun()
             else:
-                st.error("Username / Password salah ❌")
+                st.error("Username / Password incorrect ❌")
 else:
-    st.markdown(f"Halo, **{st.session_state.username}** 👋")
+    st.markdown(f"Hello, **{st.session_state.username}** 👋")
     if st.button("Logout"):
         st.session_state.logged_in = False
         st.session_state.username = ""
         st.rerun()
 
-    st.markdown("Pilih Perusahaan:")
+    st.markdown("Select Company:")
 
     companies = [
         "FisTx", "Maximus", "MSMB", "Widya Life Science", "Widya Genomic",
@@ -94,5 +94,8 @@ else:
             if st.button(company, key=f"btn_{company}"):
                 if company == "FisTx":
                     st.switch_page("pages/fistx.py")
+                elif company == "SEIA":
+                    st.switch_page("pages/seia.py")
                 else:
-                    st.warning(f"Halaman untuk {company} belum dibuat 🚧")
+                    st.warning(f"Page for {company} is not created yet 🚧")
+
