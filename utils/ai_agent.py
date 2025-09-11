@@ -3,6 +3,7 @@ import requests
 import os
 #load environment variables from a .env file if it exists
 from dotenv import load_dotenv
+import streamlit as st
 
 import pandas as pd
 import numpy as np
