@@ -5,6 +5,10 @@ import os
 from pathlib import Path
 import matplotlib.pyplot as plt
 
+from chart.sales import plot_sales_by_person, plot_sales_trend, plot_sales_status_distribution
+from utils.ai_agent import call_ai_agent
+import requests
+
 # --- Proteksi login ---
 if "logged_in" not in st.session_state or not st.session_state.logged_in:
     st.error("⚠️ you must login first to access this page.")
@@ -121,28 +125,11 @@ with col1:
                 if selected_visual == "Sales Data":
                     st.dataframe(df_sales, use_container_width=True)
                 elif selected_visual == "Sales Performance":
-                    sales_by_person = df_sales.groupby("Salesperson")["Amount"].sum()
-                    fig1, ax1 = plt.subplots()
-                    sales_by_person.plot(kind="bar", ax=ax1)
-                    ax1.set_ylabel("Total Amount")
-                    ax1.set_xlabel("Salesperson")
-                    ax1.set_title("Sales Performance")
-                    st.pyplot(fig1)
+                    plot_sales_by_person(df_sales)
                 elif selected_visual == "Sales Trend":
-                    df_sales["Date"] = pd.to_datetime(df_sales["Date"], errors="coerce")
-                    sales_by_date = df_sales.groupby("Date")["Amount"].sum()
-                    fig2, ax2 = plt.subplots()
-                    sales_by_date.plot(kind="line", marker="o", ax=ax2)
-                    ax2.set_ylabel("Total Amount")
-                    ax2.set_xlabel("Date")
-                    ax2.set_title("Sales Trend")
-                    st.pyplot(fig2)
+                    plot_sales_trend(df_sales)
                 elif selected_visual == "Distribusi Status Order":
-                    status_count = df_sales["Status"].value_counts()
-                    fig3, ax3 = plt.subplots()
-                    ax3.pie(status_count, labels=status_count.index, autopct="%1.1f%%", startangle=90)
-                    ax3.set_title("Distribusi Status Order")
-                    st.pyplot(fig3)
+                    plot_sales_status_distribution(df_sales)
             except Exception as e:
                 st.error(f"⚠️ Failed to load Sales data: {e}")
         else:
@@ -193,3 +180,29 @@ with col2:
         Placeholder untuk modul <b>{st.session_state.selected_module}</b>
     </div>
     """, unsafe_allow_html=True)
+    if st.session_state.selected_module == "Sales" and 'df_sales' in locals():
+        if st.button("Get AI Insights on Sales Data", use_container_width=True):
+            with st.spinner("Analyzing sales data with AI..."):
+                ai_response = call_ai_agent(
+                    prompt="Buatkan ringkasan insight dari data diatas",
+                    dataframe=df_sales
+                )
+                if ai_response:
+                    try:
+                        ai_json = json.loads(ai_response)
+                        insights = ai_json.get("insights", [])
+                        recommendations = ai_json.get("recommendations", [])
+                        
+                        st.markdown("### Insights")
+                        for idx, insight in enumerate(insights, 1):
+                            st.markdown(f"{idx}. {insight}")
+                        
+                        st.markdown("### Recommendations")
+                        for idx, rec in enumerate(recommendations, 1):
+                            st.markdown(f"{idx}. {rec}")
+                    except json.JSONDecodeError:
+                        st.error("⚠️ Failed to parse AI response.")
+                else:
+                    st.error("⚠️ AI response is empty or an error occurred.")
+    else:
+        st.info("AI insights are available only for the Sales module with loaded data.")

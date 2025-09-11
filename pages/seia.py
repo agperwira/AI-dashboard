@@ -5,6 +5,12 @@ import os
 from pathlib import Path
 import matplotlib.pyplot as plt
 
+
+#import fuction
+from data.load_data import load_data
+from utils.ai_agent import call_ai_agent
+# from chart.seia_chart import plot_sales_by_person, plot_sales_trend, plot_sales_status_distribution
+
 # --- Proteksi login ---
 if "logged_in" not in st.session_state or not st.session_state.logged_in:
     st.error("⚠️ you must login first to access this page.")
@@ -102,12 +108,9 @@ with col1:
 
         if file_path.exists():
             try:
-                with open(file_path, "r", encoding="utf-8") as f:
-                    sales_data = json.load(f)
-                    
-                df_sales = pd.DataFrame([
-                  
+                sales_data = load_data(file_path)
 
+                df_sales = pd.DataFrame([
                     {
                         "SO Number": so["name"],
                         "Customer": so["partner_id"]["name"],
@@ -124,11 +127,11 @@ with col1:
                 if selected_visual == "Data Sales":
                     st.dataframe(df_sales, use_container_width=True)
                 elif selected_visual == "Performa Sales":
-                    sales_by_person = df_sales.groupby("Salesperson")["Amount"].sum()
+                    sales_by_customer = df_sales.groupby("Customer")["Amount"].sum()
                     fig1, ax1 = plt.subplots()
-                    sales_by_person.plot(kind="bar", ax=ax1)
+                    sales_by_customer.plot(kind="bar", ax=ax1)
                     ax1.set_ylabel("Total Amount")
-                    ax1.set_xlabel("Salesperson")
+                    ax1.set_xlabel("Customer")
                     ax1.set_title("Performa Sales")
                     st.pyplot(fig1)
                 elif selected_visual == "Tren Penjualan":
@@ -150,6 +153,22 @@ with col1:
                 st.error(f"⚠️ Gagal load data Sales: {e}")
         else:
             st.error(f"❌ File {file_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if file_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_b"):
+                    with st.spinner("🤖 AI is analyzing the sales data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the sales data and provide insights and recommendations.",
+                            dataframe=df_sales
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload sales data to enable AI analysis.")
     
     # CRM
     elif st.session_state.selected_module == "CRM":
@@ -162,6 +181,22 @@ with col1:
                 st.dataframe(df_crm, use_container_width=True)
         else:
             st.error(f"❌ File {crm_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if crm_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_a"):
+                    with st.spinner("🤖 AI is analyzing the CRM data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the CRM data and provide insights and recommendations.",
+                            dataframe=df_crm
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload CRM data to enable AI analysis.")
 
     # INVENTORY
     elif st.session_state.selected_module == "Inventory":
@@ -174,6 +209,22 @@ with col1:
                 st.dataframe(df_inventory, use_container_width=True)
         else:
             st.error(f"❌ File {inventory_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if inventory_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_c"):
+                    with st.spinner("🤖 AI is analyzing the Inventory data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the Inventory data and provide insights and recommendations.",
+                            dataframe=df_inventory
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload Inventory data to enable AI analysis.")
 
     # PURCHASE
     elif st.session_state.selected_module == "Purchase":
@@ -186,6 +237,22 @@ with col1:
                 st.dataframe(df_purchase, use_container_width=True)
         else:
             st.error(f"❌ File {purchase_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if purchase_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_d"):
+                    with st.spinner("🤖 AI is analyzing the Purchase data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the Purchase data and provide insights and recommendations.",
+                            dataframe=df_purchase
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload Purchase data to enable AI analysis.")
 
     # FINANCE
     elif st.session_state.selected_module == "Finance":
@@ -198,6 +265,22 @@ with col1:
                 st.dataframe(df_finance, use_container_width=True)
         else:
             st.error(f"❌ File {finance_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if finance_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_e"):
+                    with st.spinner("🤖 AI is analyzing the Finance data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the Finance data and provide insights and recommendations.",
+                            dataframe=df_finance
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload Finance data to enable AI analysis.")
 
     # PAYMENT
     elif st.session_state.selected_module == "Payment":
@@ -210,7 +293,22 @@ with col1:
                 st.dataframe(df_payment, use_container_width=True)
         else:
             st.error(f"❌ File {payment_path} tidak ditemukan")
-
+        with col2:
+            st.subheader("AI Suggestion")
+            if payment_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_f"):
+                    with st.spinner("🤖 AI is analyzing the Payment data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the Payment data and provide insights and recommendations.",
+                            dataframe=df_payment
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload Payment data to enable AI analysis.")
 
     # CREDIT
     elif st.session_state.selected_module == "Credit":
@@ -223,6 +321,22 @@ with col1:
                 st.dataframe(df_credit, use_container_width=True)
         else:
             st.error(f"❌ File {credit_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if credit_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_g"):
+                    with st.spinner("🤖 AI is analyzing the Credit data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the Credit data and provide insights and recommendations.",
+                            dataframe=df_credit
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload Credit data to enable AI analysis.")
 
     # HR
     elif st.session_state.selected_module == "HR":
@@ -235,6 +349,22 @@ with col1:
                 st.dataframe(df_hr, use_container_width=True)
         else:
             st.error(f"❌ File {hr_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if hr_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_h"):
+                    with st.spinner("🤖 AI is analyzing the HR data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the HR data and provide insights and recommendations.",
+                            dataframe=df_hr
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload HR data to enable AI analysis.")
 
     # GA
     elif st.session_state.selected_module == "GA":
@@ -247,6 +377,22 @@ with col1:
                 st.dataframe(df_ga, use_container_width=True)
         else:
             st.error(f"❌ File {ga_path} tidak ditemukan")
+        with col2:
+            st.subheader("AI Suggestion")
+            if ga_path.exists():
+                if st.button("🚀 Run AI", use_container_width=True, key="tombol_i"):
+                    with st.spinner("🤖 AI is analyzing the GA data..."):
+                        ai_response = call_ai_agent(
+                            prompt="Analyze the GA data and provide insights and recommendations.",
+                            dataframe=df_ga
+                        )
+                        if ai_response:
+                            st.success("✅ AI analysis complete!")
+                            st.json(ai_response)
+                        else:
+                            st.error("❌ AI analysis failed. Please try again.")
+            else:
+                st.info("Upload GA data to enable AI analysis.")
 
     else:
         for content in module_contents.get(
@@ -255,16 +401,17 @@ with col1:
         ):
             st.info(content)
 
-    st.write("")
-    if st.button("🚀 Run AI", use_container_width=True):
-        st.success(f"AI running for module {st.session_state.selected_module}...")
+    # st.write("")
+    # if st.button("🚀 Run AI", use_container_width=True):
+    #     st.success(f"AI running for module {st.session_state.selected_module}...")
 
-with col2:
-    st.subheader("AI Suggestion")
-    st.markdown(f"""
-    <div style="background:#222;padding:15px;border-radius:10px;
-                box-shadow:0px 3px 8px rgba(0,0,0,0.5);margin-top:10px">
-        <b>🤖 AI Suggestion:</b><br>
-        Placeholder untuk modul <b>{st.session_state.selected_module}</b>
-    </div>
-    """, unsafe_allow_html=True)
+# with col2:
+#     st.subheader("AI Suggestion")
+#     st.markdown(f"""
+#     <div style="background:#222;padding:15px;border-radius:10px;
+#                 box-shadow:0px 3px 8px rgba(0,0,0,0.5);margin-top:10px">
+#         <b>🤖 AI Suggestion:</b><br>
+#         Placeholder untuk modul <b>{st.session_state.selected_module}</b>
+#     </div>
+#     """, unsafe_allow_html=True)
+    
