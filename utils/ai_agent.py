@@ -25,6 +25,8 @@ import numpy as np
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
+OPENROUTER_API_KEY = st.secrets["OPENROUTER_API_KEY "] 
+
 default_system_promp ="""Sebagai analis data yang berpengalaman, Anda akan menerima DataFrame dalam bentuk string JSON. 
 Tugas Anda adalah menganalisis data ini dan memberikan ringkasan singkat serta wawasan atau saran yang paling relevan. 
 Fokus pada anomali, tren yang signifikan, atau area yang berpotensi untuk dioptimalkan.
